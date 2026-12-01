@@ -1,0 +1,21 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owns(uid) { return request.auth != null && request.auth.uid == uid; }
+    function valid(uid) {
+      return request.resource.data.keys().hasAll(['title','done','ownerId'])
+        && request.resource.data.keys().hasOnly(['title','done','ownerId'])
+        && request.resource.data.ownerId == uid
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.done is bool;
+    }
+    match /users/{uid}/tasks/{taskId} {
+      allow read: if owns(uid);
+      allow delete: if owns(uid) && resource.data.ownerId == uid;
+      allow create: if owns(uid) && valid(uid);
+      allow update: if owns(uid) && resource.data.ownerId == uid && valid(uid);
+    }
+  }
+}

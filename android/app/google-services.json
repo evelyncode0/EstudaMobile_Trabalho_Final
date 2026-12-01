@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "543623461329",
+    "project_id": "estuda-mobile",
+    "storage_bucket": "estuda-mobile.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:543623461329:android:6661df38f755e8690348f0",
+        "android_client_info": {
+          "package_name": "br.com.estuda.estuda_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKGa52eQ0L-9GyxGmbJ5cBMkcxdKx9zrU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
